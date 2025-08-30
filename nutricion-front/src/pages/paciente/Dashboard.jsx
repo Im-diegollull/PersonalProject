@@ -23,7 +23,7 @@ const PacienteDashboard = () => {
         <div className="p-6">
           <h2 className="text-2xl font-bold text-pink-500">Mi Nutrición</h2>
           <p className="text-gray-600 text-sm mt-1">
-            Bienvenido/a, {currentUser?.username}
+            Bienvenido/a
           </p>
         </div>
         <nav className="mt-6">

@@ -50,37 +50,15 @@ const MisCitas = () => {
 
   const availableDates = generateDates();
 
-  // Simular horarios disponibles para la fecha seleccionada
+  // Cargar horarios disponibles desde el backend para la fecha seleccionada
   useEffect(() => {
     if (!showAgendarForm) return;
     
     const fetchAvailableSlots = async () => {
       setAgendarLoading(true);
       try {
-        // En un caso real, esto vendría del backend
-        // Aquí simulamos horarios disponibles
-        const slots = [];
-        const startHour = 9; // 9 AM
-        const endHour = 18; // 6 PM
-        
-        for (let hour = startHour; hour < endHour; hour++) {
-          // Añadir slot cada hora
-          slots.push({
-            id: `${hour}:00`,
-            time: `${hour}:00`,
-            available: Math.random() > 0.3 // 70% de probabilidad de estar disponible
-          });
-          
-          // Añadir slot cada media hora
-          if (hour < endHour - 1) {
-            slots.push({
-              id: `${hour}:30`,
-              time: `${hour}:30`,
-              available: Math.random() > 0.3
-            });
-          }
-        }
-        
+        const dateStr = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
+        const slots = await appointmentService.getAvailableSlots(dateStr);
         setAvailableSlots(slots);
       } catch (err) {
         console.error('Error al cargar horarios disponibles:', err);
@@ -141,15 +119,13 @@ const MisCitas = () => {
     try {
       // Formato de fecha para el backend: YYYY-MM-DD HH:MM
       const formattedDate = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')} ${selectedSlot.time}`;
-      
-      // En un caso real, enviaríamos la cita al backend
-      // await appointmentService.createAppointment({ fecha_hora: formattedDate });
-      
-      // Simulamos éxito
+
+      await appointmentService.createAppointment({ fecha_hora: formattedDate });
+
       setAgendarSuccess(true);
       setSelectedSlot(null);
       setShowAgendarForm(false);
-      
+
       // Resetear el mensaje de éxito después de 5 segundos
       setTimeout(() => {
         setAgendarSuccess(false);
@@ -401,7 +377,7 @@ const MisCitas = () => {
                       </div>
                     </div>
                     <p className="mt-1 text-gray-600">
-                      <span className="font-medium">Nutricionista:</span> {cita.admin}
+                      <span className="font-medium">Nutricionista: Francisca Llull</span> 
                     </p>
                     {cita.notas && (
                       <div className="mt-2 p-3 bg-gray-50 rounded-md">

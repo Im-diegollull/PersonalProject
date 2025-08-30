@@ -14,6 +14,7 @@ import { useAuth } from './context/AuthContext';
 import AdminDashboard from './pages/admin/Dashboard';
 import UsersList from './pages/admin/UsersList';
 import PlanesNutricionales from './pages/admin/PlanesNutricionales';
+import CalendarioAdmin from './pages/admin/CalendarioAdmin';
 
 // Paciente pages
 import PacienteDashboard from './pages/paciente/Dashboard';
@@ -68,7 +69,7 @@ function App() {
         <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>}>
           <Route path="usuarios" element={<UsersList />} />
           <Route path="pautas" element={<PlanesNutricionales />} />
-          <Route path="calendario" element={<div>Calendario de Citas (En desarrollo)</div>} />
+          <Route path="calendario" element={<CalendarioAdmin />} />
         </Route>
         
         {/* Rutas de paciente */}

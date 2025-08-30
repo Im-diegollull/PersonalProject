@@ -29,7 +29,7 @@ class Appointment(models.Model):
     notas = models.TextField(blank=True, null=True)
 
     def __str__(self):
-        return f'{self.paciente.username} - {self.fecha_hora.strftime('%Y-%m-%d %H:%M')}  {self.estado}'
+        return f"{self.paciente.username} - {self.fecha_hora.strftime('%Y-%m-%d %H:%M')}  {self.estado}"
 
 class PlanNutricional(models.Model):
     paciente = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='planes')
@@ -38,5 +38,5 @@ class PlanNutricional(models.Model):
     observaciones = models.TextField(blank=True, null=True)
 
     def __str__(self):
-        return f'Plan de {self.paciente.username} - {self.fecha_subida.strftime('%Y-%m-%d %H:%M')}'
+        return f"Plan de {self.paciente.username} - {self.fecha_subida.strftime('%Y-%m-%d %H:%M')}"
         

@@ -51,7 +51,7 @@ const Login = () => {
           <p className="mt-2 text-center text-sm text-gray-600">
             O{' '}
             <Link to="/signup" className="font-medium text-pink-500 hover:text-pink-400">
-              regístrate si aún no tienes una cuenta
+              Regístrate aqui
             </Link>
           </p>
         </div>

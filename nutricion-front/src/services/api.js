@@ -90,6 +90,18 @@ export const appointmentService = {
     });
     return handleResponse(response);
   },
+
+  // Obtener slots disponibles por fecha (YYYY-MM-DD)
+  getAvailableSlots: async (dateStr) => {
+    const token = localStorage.getItem('token');
+    const url = `${API_URL}/available-slots/?date=${encodeURIComponent(dateStr)}`;
+    const response = await fetch(url, {
+      headers: {
+        'Authorization': `Bearer ${token}`,
+      },
+    });
+    return handleResponse(response);
+  },
 };
 
 // Servicio de planes nutricionales
