@@ -1,8 +1,10 @@
+Pagina de sistema de Reservas Para Doctores/Quines/nutris
+
 🔧 1. Planificación general del proyecto
-Roles: paciente, admin (tu hermana), superadmin
+Roles: paciente, admin, superadmin
 Funcionalidades por rol:
 Paciente: registro/login, ver y editar perfil, reservar hora, ver/descargar pauta.
-Admin (nutricionista): ver agenda, subir pauta a paciente, aceptar o rechazar reservas.
+Admin: ver agenda, subir pauta a paciente, aceptar o rechazar reservas.
 Superadmin: gestionar todo (usuarios, admins, configuraciones del sistema).
 
 🧠 2. Diseño de la base de datos (SQL)
